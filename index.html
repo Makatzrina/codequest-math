@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuest: Math Edition 🚀</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TITLE SCREEN ===== -->
+<div id="title-screen" class="screen">
+  <div class="title-logo">🚀 CodeQuest</div>
+  <div class="title-sub">Math Edition</div>
+  <p style="color:#c8e6f8; font-size:20px; text-align:center; max-width:400px; line-height:1.5;">
+    Learn coding and math through fun adventures!<br>Drag blocks, run programs, collect stars!
+  </p>
+  <button class="btn-primary" id="btn-start">▶ PLAY!</button>
+  <p style="color:#5ba3d9; font-size:16px; margin-top:8px;">No internet needed • Works offline</p>
+</div>
+
+<!-- ===== WORLD SELECT SCREEN ===== -->
+<div id="world-select" class="screen hidden">
+  <div class="world-select-title">🗺️ Choose Your World</div>
+  <div class="worlds-grid" id="worlds-grid">
+    <!-- Built by JS -->
+  </div>
+  <p style="color:#5ba3d9; font-size:15px; margin-top:8px;">
+    ⭐ Collect stars to unlock new worlds!
+  </p>
+</div>
+
+<!-- ===== GAME SCREEN ===== -->
+<div id="game-screen" class="screen hidden">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button class="btn-back" id="btn-back">← Map</button>
+    <div class="puzzle-title" id="puzzle-title">World 1 · Puzzle 1</div>
+    <div class="progress-dots" id="progress-dots"></div>
+    <div class="star-display" id="puzzle-stars">☆☆☆</div>
+    <div class="total-stars" id="total-stars">Total: 0⭐</div>
+  </div>
+
+  <!-- Main game layout -->
+  <div class="game-layout">
+
+    <!-- Scene panel (canvas) -->
+    <div class="scene-panel">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- Code panel -->
+    <div class="code-panel">
+      <div class="code-panel-header">🧩 Block Code Editor</div>
+
+      <!-- Available blocks palette -->
+      <div class="blocks-palette" id="blocks-palette">
+        <!-- Built by JS -->
+      </div>
+
+      <!-- Program area -->
+      <div class="program-area">
+        <div class="program-area-label">📋 Your Program</div>
+        <div class="program-slot" id="program-slot">
+          <div class="slot-placeholder">Drag blocks here or click them above!</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="code-controls">
+        <button class="btn-run" id="btn-run">▶ RUN</button>
+        <button class="btn-reset" id="btn-reset" title="Reset puzzle">↺</button>
+        <button class="btn-hint" id="btn-hint" title="Get a hint (costs 1 star)">💡 Hint</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Zip the robot -->
+  <div class="zip-container" id="zip-container">
+    <div class="zip-robot">🤖</div>
+    <div class="zip-bubble" id="zip-bubble">Hi! I'm Zip! Let's code! 🎉</div>
+  </div>
+
+</div>
+
+<!-- ===== CELEBRATION OVERLAY ===== -->
+<div id="celebration-overlay" class="hidden">
+  <div class="celebration-card">
+    <div class="celebration-stars" id="celeb-stars">⭐⭐⭐</div>
+    <div class="celebration-title" id="celeb-title">🎉 Perfect!</div>
+    <div class="celebration-msg" id="celeb-msg">Great job!</div>
+    <button class="btn-next" id="celeb-next">➡️ Next Puzzle</button>
+  </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Scripts -->
+<script src="worlds.js"></script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
